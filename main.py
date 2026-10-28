@@ -56,6 +56,19 @@ def swap_first_last_columns(array):
     return result
 
 
+def sum_positive_rows_without_zeros(array):
+    """Сумма положительных элементов строк без нулей."""
+    total = 0
+
+    for row in array:
+        if 0 not in row:
+            for value in row:
+                if value > 0:
+                    total += value
+
+    return total
+
+
 def main():
     """Показать главное меню программы."""
     rows = 0
@@ -202,6 +215,14 @@ def main():
                     for row in array:
                         print(" ".join(f"{num:4}" for num in row))
 
+
+
+                elif function_choice == "5":
+                    total = sum_positive_rows_without_zeros(array)
+                    print(
+                        "Сумма положительных элементов "
+                        f"строк без нулей: {total}"
+                    )
 
 
 
