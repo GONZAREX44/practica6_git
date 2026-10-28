@@ -7,6 +7,19 @@
 
 import random
 
+
+def find_negative_indices(array):
+    """Найти индексы отрицательных элементов массива."""
+    indices = []
+
+    for i, row in enumerate(array):
+        for j, value in enumerate(row):
+            if value < 0:
+                indices.append((i, j))
+
+    return indices
+
+
 def main():
     """Показать главное меню программы."""
     rows = 0
@@ -100,16 +113,39 @@ def main():
                 for row in array:
                     print(" ".join(f"{num:4}" for num in row))
 
-
+                    
         elif choice == "4":
-            print("Выполнение функций")
+            if array is None:
+                print("Ошибка: сначала создайте массив.")
+                continue
 
-        elif choice == "5":
-            print("Выход из программы.")
-            break
+            while True:
+                print("\n===== ВЫПОЛНЕНИЕ ФУНКЦИЙ =====")
+                print("1. Индексы отрицательных элементов")
+                print("2. Числа, кратные пяти")
+                print("3. Положительные элементы над диагональю")
+                print("4. Поменять первый и последний столбцы")
+                print("5. Сумма положительных элементов")
+                print("6. Назад")
 
-        else:
-            print("Ошибка: выберите число от 1 до 5.")
+                function_choice = input("Выберите функцию: ")
+
+                if function_choice == "1":
+                    indices = find_negative_indices(array)
+
+                    if indices:
+                        print("Индексы отрицательных элементов:")
+                        for i, j in indices:
+                            print(f"[{i}][{j}]")
+                    else:
+                        print("Отрицательных элементов нет.")
+
+                elif function_choice == "6":
+                    break
+
+                else:
+                    print("Функция пока не реализована.")
+
 
 
 if __name__ == "__main__":
