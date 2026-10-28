@@ -33,6 +33,17 @@ def find_multiples_of_five(array):
     return result
 
 
+def count_positive_above_diagonal(array):
+    """Подсчитать положительные элементы выше главной диагонали."""
+    count = 0
+
+    for i, row in enumerate(array):
+        for j, value in enumerate(row):
+            if j > i and value > 0:
+                count += 1
+
+    return count
+
 
 def main():
     """Показать главное меню программы."""
@@ -163,6 +174,14 @@ def main():
                             print(f"Число {value}: [{i}][{j}]")
                     else:
                         print("Чисел, кратных пяти, нет.")
+
+
+                elif function_choice == "3":
+                    count = count_positive_above_diagonal(array)
+                    print(
+                        "Количество положительных элементов "
+                        f"выше главной диагонали: {count}"
+                    )
 
 
 
