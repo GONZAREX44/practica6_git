@@ -45,6 +45,17 @@ def count_positive_above_diagonal(array):
     return count
 
 
+def swap_first_last_columns(array):
+    """Поменять местами первый и последний столбцы."""
+    result = [row.copy() for row in array]
+
+    for row in result:
+        if len(row) > 1:
+            row[0], row[-1] = row[-1], row[0]
+
+    return result
+
+
 def main():
     """Показать главное меню программы."""
     rows = 0
@@ -182,6 +193,15 @@ def main():
                         "Количество положительных элементов "
                         f"выше главной диагонали: {count}"
                     )
+
+
+                elif function_choice == "4":
+                    array = swap_first_last_columns(array)
+                    print("Первый и последний столбцы поменяны местами.")
+
+                    for row in array:
+                        print(" ".join(f"{num:4}" for num in row))
+
 
 
 
