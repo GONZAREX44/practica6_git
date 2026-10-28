@@ -8,6 +8,7 @@
 import random
 
 
+
 def find_negative_indices(array):
     """Найти индексы отрицательных элементов массива."""
     indices = []
@@ -18,6 +19,19 @@ def find_negative_indices(array):
                 indices.append((i, j))
 
     return indices
+
+
+def find_multiples_of_five(array):
+    """Найти числа, кратные пяти, и их индексы."""
+    result = []
+
+    for i, row in enumerate(array):
+        for j, value in enumerate(row):
+            if value % 5 == 0:
+                result.append((value, i, j))
+
+    return result
+
 
 
 def main():
@@ -140,12 +154,31 @@ def main():
                     else:
                         print("Отрицательных элементов нет.")
 
+                elif function_choice == "2":
+                    multiples = find_multiples_of_five(array)
+
+                    if multiples:
+                        print("Числа, кратные пяти, и их индексы:")
+                        for value, i, j in multiples:
+                            print(f"Число {value}: [{i}][{j}]")
+                    else:
+                        print("Чисел, кратных пяти, нет.")
+
+
+
                 elif function_choice == "6":
                     break
 
                 else:
                     print("Функция пока не реализована.")
 
+                
+        elif choice == "5":
+            print("Выход из программы.")
+            break
+
+        else:
+            print("Ошибка: выберите число от 1 до 5.")
 
 
 if __name__ == "__main__":
