@@ -5,11 +5,13 @@
 Программа для работы с двумерными массивами.
 """
 
+import random
 
 def main():
     """Показать главное меню программы."""
     rows = 0
     cols = 0
+    array = None
 
     while True:
         print("\n===== ГЛАВНОЕ МЕНЮ =====")
@@ -37,7 +39,56 @@ def main():
                     print("Ошибка: введите целое число.")
 
         elif choice == "2":
-            print("Создание массива")
+            
+            if rows == 0 or cols == 0:
+                print("Ошибка: сначала введите размер массива.")
+                continue
+
+            while True:
+                print("\n===== СОЗДАНИЕ МАССИВА =====")
+                print("1. Вручную")
+                print("2. Автоматически")
+                print("3. Назад")
+
+                method = input("Выберите способ: ")
+
+                if method == "1":
+                    new_array = []
+
+                    for i in range(rows):
+                        row = []
+
+                        for j in range(cols):
+                            while True:
+                                try:
+                                    value = int(
+                                        input(f"Введите элемент [{i}][{j}]: ")
+                                    )
+                                    row.append(value)
+                                    break
+                                except ValueError:
+                                    print("Ошибка: введите целое число.")
+
+                        new_array.append(row)
+
+                    array = new_array
+                    print("Массив успешно создан!")
+                    break
+
+                elif method == "2":
+                    array = [
+                        [random.randint(0, 100) for _ in range(cols)]
+                        for _ in range(rows)
+                    ]
+                    print("Массив успешно создан!")
+                    break
+
+                elif method == "3":
+                    break
+
+                else:
+                    print("Ошибка: выберите число от 1 до 3.")
+
 
         elif choice == "3":
             print("Просмотр массива")
