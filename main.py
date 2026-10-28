@@ -90,8 +90,16 @@ def main():
                     print("Ошибка: выберите число от 1 до 3.")
 
 
+        
         elif choice == "3":
-            print("Просмотр массива")
+            if array is None:
+                print("Ошибка: массив не создан.")
+            else:
+                print("\n===== ПРОСМОТР МАССИВА =====")
+
+                for row in array:
+                    print(" ".join(f"{num:4}" for num in row))
+
 
         elif choice == "4":
             print("Выполнение функций")
